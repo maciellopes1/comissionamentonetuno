@@ -1,0 +1,1027 @@
+<title>Comissionamento Netuno</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: ferramenta de campo — barra superior com contexto, conteúdo em cartões, abas inferiores no celular e laterais no tablet */
+:root{
+  --bg:#eef1f4; --surface:#ffffff; --surface-2:#f6f8fa; --ink:#14212e; --ink-2:#51606e; --line:#d5dce3;
+  --steel:#1f3a52; --steel-ink:#ffffff; --accent:#e0a100; --accent-ink:#1a1400;
+  --ok:#1f7a4a; --nok:#b3261e; --warn:#a15c00; --na:#6b7785;
+  --cust-azul:#1f5fbf; --cust-amarela:#d9a400; --cust-verde:#2a8a4a;
+  --catA:#b3261e; --catB:#a15c00; --catM:#3d5a80;
+  --f-ui:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f161d; --surface:#17212b; --surface-2:#1d2935; --ink:#e7edf3; --ink-2:#9fb0c0; --line:#2b3a48;
+  --steel:#203548; --steel-ink:#eef3f8; --accent:#f0b429; --accent-ink:#1a1400;
+  --ok:#4cc184; --nok:#ff8a80; --warn:#f0b06a; --na:#93a1ae;
+  --cust-azul:#5f9bff; --cust-amarela:#f0c43a; --cust-verde:#58c47b;
+  --catA:#ff8a80; --catB:#f0b06a; --catM:#9fbbe0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f161d; --surface:#17212b; --surface-2:#1d2935; --ink:#e7edf3; --ink-2:#9fb0c0; --line:#2b3a48;
+  --steel:#203548; --steel-ink:#eef3f8; --accent:#f0b429; --accent-ink:#1a1400;
+  --ok:#4cc184; --nok:#ff8a80; --warn:#f0b06a; --na:#93a1ae;
+  --cust-azul:#5f9bff; --cust-amarela:#f0c43a; --cust-verde:#58c47b;
+  --catA:#ff8a80; --catB:#f0b06a; --catM:#9fbbe0; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--steel)}
+button,input,select,textarea{font:inherit;color:inherit}
+.mono{font-family:var(--f-mono);letter-spacing:.01em}
+.app{display:grid;grid-template-columns:1fr;min-height:100%}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--steel);color:var(--steel-ink);
+  padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;align-items:center;gap:12px}
+.brand{display:flex;flex-direction:column;min-width:0;flex:1}
+.brand b{font-size:16px;font-weight:700;letter-spacing:.01em}
+.brand span{font-size:12px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who{font-size:12px;text-align:right;opacity:.92;max-width:46%}
+.who b{display:block;font-size:13px}
+.syncdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:1px}
+main{padding-block:16px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  max-width:1080px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:16px;min-width:0}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom,0px);
+  padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 9px;font-size:11.5px;color:var(--ink-2);text-decoration:none;font-weight:500}
+.tabs a svg{width:22px;height:22px}
+.tabs a[aria-current="page"]{color:var(--ink);font-weight:700}
+.tabs a[aria-current="page"] svg{color:var(--accent)}
+@media (min-width:900px){
+  .app{grid-template-columns:200px 1fr}
+  .top{grid-column:1/3}
+  .tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 56px);bottom:auto;align-self:start;display:flex;flex-direction:column;border-top:0;border-right:1px solid var(--line);background:transparent;padding:16px 8px;padding-left:max(8px,env(safe-area-inset-left,0px))}
+  .tabs a{flex-direction:row;gap:10px;font-size:14px;padding:10px 12px;border-radius:8px}
+  .tabs a[aria-current="page"]{background:var(--surface)}
+  main{padding-bottom:40px}
+}
+h1{font-size:22px;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:16px;margin:0;text-wrap:balance}
+h3{font-size:14px;margin:0;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+p{margin:0}
+.muted{color:var(--ink-2)}
+.small{font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.spread{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.stack{display:flex;flex-direction:column;gap:12px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;min-width:0}
+.card.flat{background:var(--surface-2)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:700px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.kpi b{font-size:26px;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi span{font-size:12.5px;color:var(--ink-2)}
+.banner{background:var(--surface-2);border:1px dashed var(--line);border-radius:var(--r);padding:10px 12px;font-size:13px;color:var(--ink-2)}
+.list{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.li{display:flex;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;width:100%;cursor:pointer;min-width:0}
+.li:first-child{border-top:0}
+.li:hover{background:var(--surface-2)}
+.li .main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.li .main .t{font-weight:600;overflow-wrap:anywhere}
+.li .main .s{font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.stripe{width:5px;align-self:stretch;border-radius:3px;flex:none;background:var(--line)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--surface-2);white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:currentColor;background:transparent}
+.pill.nok{color:var(--nok);border-color:currentColor;background:transparent}
+.pill.warn{color:var(--warn);border-color:currentColor;background:transparent}
+.pill.info{color:var(--ink-2)}
+.cat{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:6px;font-weight:700;font-family:var(--f-mono);font-size:13px;color:#fff;flex:none}
+.cat.A{background:var(--catA)} .cat.B{background:var(--catB)} .cat.M{background:var(--catM)}
+:root:not([data-theme="light"]) .cat{color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cat{color:#14212e}}
+:root[data-theme="dark"] .cat{color:#14212e}
+.cust{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;white-space:nowrap}
+.cust i{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.cust.azul i{background:var(--cust-azul)} .cust.amarela i{background:var(--cust-amarela)} .cust.verde i{background:var(--cust-verde)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);padding:9px 14px;font-weight:600;cursor:pointer;min-height:42px;text-decoration:none}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--steel);color:var(--steel-ink);border-color:var(--steel)}
+.btn.accent{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.danger{color:var(--nok)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.sm{min-height:34px;padding:6px 10px;font-size:13px}
+.link{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--ink-2);min-width:0}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:8px 10px;color:var(--ink);font-weight:400}
+textarea{min-height:84px;resize:vertical}
+.fields{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.seg{display:inline-grid;grid-template-columns:repeat(3,auto);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:8px 14px;font-weight:700;cursor:pointer;min-height:40px;min-width:54px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"].ok{background:var(--ok);color:#fff}
+.seg button[aria-pressed="true"].nok{background:var(--nok);color:#fff}
+.seg button[aria-pressed="true"].na{background:var(--na);color:#fff}
+.item{display:grid;grid-template-columns:1fr;gap:10px;padding:14px;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+@media (min-width:700px){.item{grid-template-columns:minmax(0,1fr) auto}}
+.item .id{font-family:var(--f-mono);font-size:12.5px;color:var(--ink-2)}
+.item .crit{font-size:13px;color:var(--ink-2)}
+.item .ctl{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+@media (min-width:700px){.item .ctl{align-items:flex-end}}
+.item .extra{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.item .extra input[type=text]{flex:1;min-width:160px}
+.meas{display:flex;gap:6px;align-items:center}
+.meas input{width:120px}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}
+.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:6px;border:1px solid var(--line);cursor:pointer}
+.section-h{padding:10px 14px;background:var(--surface-2);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2);border-top:1px solid var(--line)}
+.steps{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.step{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface-2);display:flex;flex-direction:column;gap:4px;min-width:0}
+.step.done{border-color:var(--ok)}
+.step .h{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);font-weight:700}
+.hash{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-2);overflow-wrap:anywhere}
+.gate{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:8px;border:1px solid var(--line)}
+.gate.ok{border-color:var(--ok)} .gate.no{border-color:var(--nok)}
+.gate .dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none}
+.gate.ok .dot{background:var(--ok)} .gate.no .dot{background:var(--nok)}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line)}
+.bar i{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2)}
+.sheet-wrap{position:fixed;inset:0;z-index:40;background:rgba(10,18,26,.55);display:flex;align-items:flex-end;justify-content:center}
+@media (min-width:700px){.sheet-wrap{align-items:center}}
+.sheet{background:var(--bg);width:100%;max-width:720px;max-height:92%;overflow:auto;border-radius:14px 14px 0 0;padding:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
+@media (min-width:700px){.sheet{border-radius:14px}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;max-width:calc(100% - 32px)}
+pre.code{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;font-family:var(--f-mono);font-size:12px;max-height:280px;margin:0}
+.report{background:#fff;color:#111;border:1px solid var(--line);border-radius:8px;padding:18px;font-size:13px}
+.report table{width:100%;border-collapse:collapse;font-size:12.5px}
+.report th,.report td{border:1px solid #c9d1d9;padding:6px;text-align:left;vertical-align:top}
+.report th{background:#eef1f4}
+.report .rh{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px 16px;margin:10px 0}
+.report img{width:120px;height:90px;object-fit:cover;border:1px solid #c9d1d9;margin:2px}
+.tablewrap{overflow-x:auto}
+.empty{padding:22px;text-align:center;color:var(--ink-2)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.top,.tabs,.noprint{display:none!important} main{padding:0} body{background:#fff}}
+</style>
+
+<div class="app">
+  <header class="top">
+    <div class="brand"><b>Comissionamento</b><span id="ctxline">Projeto Netuno · TEG/TEAG</span></div>
+    <div class="who" id="who"></div>
+  </header>
+  <nav class="tabs" id="tabs" aria-label="Seções">
+    <a href="#inicio" data-r="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
+    <a href="#tags" data-r="tags"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.6"/></svg>TAGs</a>
+    <a href="#protocolos" data-r="protocolos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Protocolos</a>
+    <a href="#pendencias" data-r="pendencias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>Pendências</a>
+    <a href="#ajustes" data-r="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Mais</a>
+  </nav>
+  <main id="view" aria-live="polite"></main>
+</div>
+<div id="sheet" class="sheet-wrap" hidden></div>
+<div id="toast" class="toast" hidden></div>
+<input type="file" id="photoInput" accept="image/*" capture="environment" hidden>
+<input type="file" id="jsonInput" accept=".json,application/json" hidden>
+
+<script>
+"use strict";
+/* ============================================================
+   App de Comissionamento — protótipo PWA
+   Regras: Plano TEG-0000-COM-PG-PNT-0001 R04 (códigos R01..R24)
+   Armazenamento: IndexedDB no aparelho; fila pronta para SharePoint
+   ============================================================ */
+
+const APP_VERSION = "0.1.0";
+const EMBEDDED = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+
+/* ---------- Papéis e permissões (seção 5 do PDF) ---------- */
+const PAPEIS = {
+  inspetor: "Inspetor de campo",
+  equipe: "Equipe de comissionamento",
+  lider: "Líder de comissionamento",
+  supervisor: "Supervisor (Operação, Manutenção, Segurança ou Qualidade/MA)",
+  subcontratada: "Montadora / subcontratada",
+  leitor: "Leitor"
+};
+const pode = {
+  executar: p => ["inspetor", "equipe", "lider"].includes(p),
+  verificar: p => ["equipe", "lider"].includes(p),
+  aprovar: (p, fase) => ("ABCD".includes(fase) ? p === "lider" : p === "supervisor"), // R08
+  abrirPendencia: p => p !== "leitor",
+  marcarCorrigida: p => ["subcontratada", "inspetor", "equipe", "lider"].includes(p),
+  fecharPendencia: p => ["equipe", "lider"].includes(p),
+  custodia: p => ["equipe", "lider"].includes(p),
+  modelos: p => ["lider", "equipe"].includes(p)
+};
+const FASES = {
+  A: "A · Requisitos de projeto", B: "B · Completação mecânica", C: "C · Teste em vazio",
+  D: "D · Teste com carga", E: "E · Operação assistida", F: "F · Handover"
+};
+const CATEGORIAS = {
+  A: "Impeditiva: sanar antes do teste em vazio",
+  B: "Não impeditiva: sanar antes do handover",
+  M: "Melhoria: exige protocolo de alteração de escopo"
+};
+const CUSTODIA = { azul: "Azul · Montadora", amarela: "Amarela · Comissionamento", verde: "Verde · Operação" };
+
+/* ---------- Modelos de exemplo (formato padrão) ---------- */
+const MODELOS_EXEMPLO = [
+  { codigo: "PC-TC-MEC-B", titulo: "Transportador de correia · Completação mecânica", versao: "1", exemplo: true,
+    tipoEquipamento: "Transportador de correia", disciplina: "Mecânica", fase: "B",
+    secoes: [
+      { titulo: "Montagem e estrutura", itens: [
+        { id: "1.1", descricao: "Estrutura e equipamento montados conforme projeto e especificações", criterio: "Conforme desenhos e lista de materiais", tipo: "check" },
+        { id: "1.2", descricao: "Cavaletes e roletes instalados e alinhados", criterio: "Sem roletes travados ou desalinhados", tipo: "check" },
+        { id: "1.3", descricao: "Inspeção interna sem objetos estranhos", criterio: "Interior livre", tipo: "check" } ] },
+      { titulo: "Acionamento", itens: [
+        { id: "2.1", descricao: "Alinhamento a laser do conjunto de acionamento", criterio: "Desvio ≤ 0,05 mm (valor de exemplo)", tipo: "medicao", unidade: "mm", max: 0.05 },
+        { id: "2.2", descricao: "Lubrificação de redutor, mancais e acoplamentos", criterio: "Lubrificante e nível conforme fabricante", tipo: "check" },
+        { id: "2.3", descricao: "Folga dos rolamentos dos mancais", criterio: "Conforme tabela do fabricante", tipo: "check" },
+        { id: "2.4", descricao: "Análise de óleo do redutor realizada", criterio: "Laudo anexado", tipo: "check" } ] },
+      { titulo: "Correia", itens: [
+        { id: "3.1", descricao: "Emenda da correia inspecionada", criterio: "Sem descolamento ou desalinhamento", tipo: "check" },
+        { id: "3.2", descricao: "Tensionamento, vedações e raspadores ajustados", criterio: "Conforme manual do fabricante", tipo: "check" },
+        { id: "3.3", descricao: "Acesso a todos os pontos de lubrificação", criterio: "Todos os pontos acessíveis com segurança", tipo: "check" } ] }
+    ] },
+  { codigo: "PC-MOT-ELE-B", titulo: "Motor elétrico · Completação elétrica", versao: "1", exemplo: true,
+    tipoEquipamento: "Motor elétrico", disciplina: "Elétrica", fase: "B",
+    secoes: [ { titulo: "Instalação e ensaios", itens: [
+      { id: "1.1", descricao: "Montagem conforme projeto e classificação de área", criterio: "Conforme folha de dados", tipo: "check" },
+      { id: "1.2", descricao: "Resistência de isolação do cabo de potência", criterio: "≥ 100 MΩ a 500 Vcc, 1 min (valor de exemplo)", tipo: "medicao", unidade: "MΩ", min: 100 },
+      { id: "1.3", descricao: "Terminações dos cabos de potência e controle", criterio: "Torque e identificação conformes", tipo: "check" },
+      { id: "1.4", descricao: "MCA do motor realizado", criterio: "Relatório anexado", tipo: "check" },
+      { id: "1.5", descricao: "Identificação de cabos, tubulações e painel", criterio: "Conforme padrão TEG/TEAG", tipo: "check" },
+      { id: "1.6", descricao: "Inspeção CSD conforme política TEG/TEAG", criterio: "Checklist CSD aprovado", tipo: "check" } ] } ] },
+  { codigo: "PC-FM-MEC-C", titulo: "Filtro de mangas · Teste em vazio", versao: "1", exemplo: true,
+    tipoEquipamento: "Filtro de mangas", disciplina: "Mecânica", fase: "C",
+    secoes: [ { titulo: "Funcionamento sem produto", itens: [
+      { id: "1.1", descricao: "Portas de acesso fechadas adequadamente", criterio: "Todas fechadas e vedadas", tipo: "check" },
+      { id: "1.2", descricao: "Sentido de rotação do exaustor", criterio: "Conforme seta do fabricante", tipo: "check" },
+      { id: "1.3", descricao: "Perda de carga nas mangas", criterio: "≤ 150 mmCA (valor de exemplo)", tipo: "medicao", unidade: "mmCA", max: 150 },
+      { id: "1.4", descricao: "Limpeza das mangas funcionando", criterio: "Pulsos em sequência, sem falha", tipo: "check" },
+      { id: "1.5", descricao: "Vibração do exaustor", criterio: "≤ 4,5 mm/s RMS (valor de exemplo)", tipo: "medicao", unidade: "mm/s", max: 4.5 },
+      { id: "1.6", descricao: "Termografia do acionamento", criterio: "Sem pontos quentes", tipo: "check" },
+      { id: "1.7", descricao: "Instrumento de pressão diferencial funcionando", criterio: "Leitura coerente no supervisório", tipo: "check" } ] } ] },
+  { codigo: "PC-EC-MEC-D", titulo: "Elevador de canecas · Teste com carga", versao: "1", exemplo: true,
+    tipoEquipamento: "Elevador de canecas", disciplina: "Mecânica", fase: "D",
+    secoes: [ { titulo: "Operação com produto", itens: [
+      { id: "1.1", descricao: "Degrau de ramp-up executado", criterio: "Conforme plano de ramp-up do subsistema", tipo: "texto" },
+      { id: "1.2", descricao: "Vibração em motor e redutor", criterio: "≤ 4,5 mm/s RMS (valor de exemplo)", tipo: "medicao", unidade: "mm/s", max: 4.5 },
+      { id: "1.3", descricao: "Temperatura dos mancais", criterio: "≤ 80 °C (valor de exemplo)", tipo: "medicao", unidade: "°C", max: 80 },
+      { id: "1.4", descricao: "Corrente do motor", criterio: "Registrar valor", tipo: "medicao", unidade: "A" },
+      { id: "1.5", descricao: "Sem vazamento de produto ou pó", criterio: "Nenhum vazamento visível", tipo: "check" } ] } ] },
+  { codigo: "PC-IA-AUT-B", titulo: "Instrumentação e automação · Completação", versao: "1", exemplo: true,
+    tipoEquipamento: "Geral", disciplina: "Automação", fase: "B",
+    secoes: [ { titulo: "Rede e intertravamentos", itens: [
+      { id: "1.1", descricao: "Teste de comunicação da rede de automação", criterio: "Sem perda de pacotes no diagnóstico", tipo: "check" },
+      { id: "1.2", descricao: "Tela do supervisório avaliada e testada", criterio: "Estados e alarmes corretos", tipo: "check" },
+      { id: "1.3", descricao: "Intertravamentos simulados", criterio: "Conforme matriz de causa e efeito", tipo: "check" },
+      { id: "1.4", descricao: "Chaves de emergência e cordas de emergência", criterio: "Parada imediata em todas", tipo: "check" } ] } ] }
+];
+
+/* ---------- Dados de exemplo ---------- */
+function seed() {
+  const tags = [
+    { tag: "TC-4011", descricao: "Transportador de correia da moega 1", tipo: "Transportador de correia", disciplina: "Mecânica", area: "Moega ferroviária", sistema: "Recepção ferroviária", subsistema: "Rota 1 · Moega 1 ao elevador", custodia: "amarela", fase: "C" },
+    { tag: "M-4011", descricao: "Motor de acionamento do TC-4011", tipo: "Motor elétrico", disciplina: "Elétrica", area: "Moega ferroviária", sistema: "Recepção ferroviária", subsistema: "Rota 1 · Moega 1 ao elevador", custodia: "amarela", fase: "B" },
+    { tag: "EC-4021", descricao: "Elevador de canecas da rota 1", tipo: "Elevador de canecas", disciplina: "Mecânica", area: "Torre de transferência", sistema: "Recepção ferroviária", subsistema: "Rota 1 · Moega 1 ao elevador", custodia: "azul", fase: "B" },
+    { tag: "FM-4031", descricao: "Filtro de mangas da moega 1", tipo: "Filtro de mangas", disciplina: "Mecânica", area: "Moega ferroviária", sistema: "Recepção ferroviária", subsistema: "Despoeiramento · Moega 1", custodia: "azul", fase: "B" },
+    { tag: "SL-5001", descricao: "Carregador de navios do berço 1", tipo: "Carregador de navios", disciplina: "Mecânica", area: "Píer", sistema: "Embarque", subsistema: "Berço 1", custodia: "azul", fase: "A" },
+    { tag: "M-5001", descricao: "Motor de translação do SL-5001", tipo: "Motor elétrico", disciplina: "Elétrica", area: "Píer", sistema: "Embarque", subsistema: "Berço 1", custodia: "azul", fase: "B" }
+  ];
+  const now = new Date();
+  const d = n => new Date(now.getTime() + n * 864e5).toISOString().slice(0, 10);
+  const m1 = MODELOS_EXEMPLO[0], m2 = MODELOS_EXEMPLO[1];
+  const respTodosOK = m => { const r = {}; m.secoes.forEach(s => s.itens.forEach(i => { r[i.id] = { res: "OK", valor: i.tipo === "medicao" ? (i.max != null ? String(i.max * 0.6) : i.min != null ? String(i.min * 20) : "") : "", obs: "", fotos: [] }; })); return r; };
+  const r2 = respTodosOK(m2); r2["1.5"] = { res: "NOK", valor: "", obs: "Faltam anilhas em 6 cabos de controle", fotos: [] };
+  const sig = (nome, papel, dias) => ({ nome, papel, em: new Date(now.getTime() + dias * 864e5).toISOString(), hash: "exemplo" });
+  const protocolos = [
+    { id: "PR-0001", modelo: m1.codigo, modeloVersao: m1.versao, tag: "TC-4011", fase: "B", status: "Aprovado", respostas: respTodosOK(m1),
+      execucao: sig("Inspetor (exemplo)", "inspetor", -9), verificacao: sig("Engenheiro (exemplo)", "equipe", -8), aprovacoes: [sig("Líder (exemplo)", "lider", -7)], criadoEm: d(-10) },
+    { id: "PR-0002", modelo: m2.codigo, modeloVersao: m2.versao, tag: "M-4011", fase: "B", status: "Executado", respostas: r2,
+      execucao: sig("Inspetor (exemplo)", "inspetor", -2), verificacao: null, aprovacoes: [], criadoEm: d(-3) }
+  ];
+  const pendencias = [
+    { id: "P-0001", categoria: "A", descricao: "Porta de inspeção do filtro sem vedação", disciplina: "Mecânica", tag: "FM-4031", protocolo: "", item: "", responsavel: "Encarregado mecânico (exemplo)", empresa: "Montadora (exemplo)", prazo: d(5), seguranca: true, refEscopo: "", status: "Aberta", fotos: [], criadaEm: d(-4), criadaPor: "Inspetor (exemplo)", historico: [] },
+    { id: "P-0002", categoria: "B", descricao: "Faltam anilhas de identificação em 6 cabos de controle", disciplina: "Elétrica", tag: "M-4011", protocolo: "PR-0002", item: "1.5", responsavel: "Encarregado elétrico (exemplo)", empresa: "Montadora (exemplo)", prazo: d(-1), seguranca: false, refEscopo: "", status: "Aberta", fotos: [], criadaEm: d(-2), criadaPor: "Inspetor (exemplo)", historico: [] },
+    { id: "P-0003", categoria: "M", descricao: "Instalar plataforma de acesso ao mancal superior", disciplina: "Civil", tag: "EC-4021", protocolo: "", item: "", responsavel: "Engenharia (exemplo)", empresa: "TEG/TEAG", prazo: d(30), seguranca: true, refEscopo: "Alteração de escopo nº 012 (exemplo)", status: "Aberta", fotos: [], criadaEm: d(-6), criadaPor: "Engenheiro (exemplo)", historico: [] }
+  ];
+  return {
+    versao: 1, exemplo: true,
+    perfil: { nome: "Visitante", papel: "lider", empresa: "TEG/TEAG" },
+    modelos: JSON.parse(JSON.stringify(MODELOS_EXEMPLO)),
+    tags, protocolos, pendencias,
+    custodiaHist: [],
+    fila: [],
+    seq: { protocolo: 2, pendencia: 3 },
+    sharepoint: { siteUrl: "", tenant: "", clientId: "" }
+  };
+}
+
+/* ---------- Armazenamento local (IndexedDB, com reserva em memória) ---------- */
+const Store = (() => {
+  let db = null; const mem = { kv: {}, fotos: {} };
+  function open() {
+    return new Promise(res => {
+      try {
+        const rq = indexedDB.open("comissionamento", 1);
+        rq.onupgradeneeded = () => { const d = rq.result; if (!d.objectStoreNames.contains("kv")) d.createObjectStore("kv"); if (!d.objectStoreNames.contains("fotos")) d.createObjectStore("fotos"); };
+        rq.onsuccess = () => { db = rq.result; res(true); };
+        rq.onerror = () => res(false);
+        rq.onblocked = () => res(false);
+      } catch (e) { res(false); }
+    });
+  }
+  function op(store, mode, fn) {
+    return new Promise(res => {
+      if (!db) { res(fn(null)); return; }
+      try { const tx = db.transaction(store, mode); const r = fn(tx.objectStore(store)); tx.oncomplete = () => res(r && r.result !== undefined ? r.result : r); tx.onerror = () => res(undefined); }
+      catch (e) { res(undefined); }
+    });
+  }
+  return {
+    open,
+    get: async (store, k) => { if (!db) return mem[store][k]; return op(store, "readonly", s => s.get(k)); },
+    put: async (store, k, v) => { if (!db) { mem[store][k] = v; return; } return op(store, "readwrite", s => s.put(v, k)); },
+    clear: async () => { if (!db) { mem.kv = {}; mem.fotos = {}; return; } await op("kv", "readwrite", s => s.clear()); await op("fotos", "readwrite", s => s.clear()); },
+    persistente: () => !!db
+  };
+})();
+
+let S = null;              // estado
+const fotoCache = {};      // id -> dataURL
+let saveTimer = null;
+function salvar() { clearTimeout(saveTimer); saveTimer = setTimeout(() => Store.put("kv", "estado", S), 150); }
+function enfileirar(tipo, ref) { S.fila.push({ tipo, ref, em: new Date().toISOString() }); }
+async function fotoPut(dataUrl) { const id = "F-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); fotoCache[id] = dataUrl; await Store.put("fotos", id, dataUrl); return id; }
+async function fotoGet(id) { if (fotoCache[id]) return fotoCache[id]; const v = await Store.get("fotos", id); if (v) fotoCache[id] = v; return v; }
+
+/* ---------- Utilidades ---------- */
+const $ = s => document.querySelector(s);
+const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmtData = iso => { if (!iso) return "—"; const [y, m, dd] = iso.slice(0, 10).split("-"); return `${dd}/${m}/${y}`; };
+const fmtDH = iso => { if (!iso) return "—"; const t = new Date(iso); return t.toLocaleDateString("pt-BR") + " " + t.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); };
+const hoje = () => new Date().toISOString().slice(0, 10);
+const modelo = cod => S.modelos.find(m => m.codigo === cod);
+const tagObj = t => S.tags.find(x => x.tag === t);
+const itensDe = m => m.secoes.flatMap(s => s.itens);
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => t.hidden = true, 2600); }
+async function sha256(txt) {
+  try { const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt)); return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join(""); }
+  catch (e) { let h = 0; for (let i = 0; i < txt.length; i++) h = (h * 31 + txt.charCodeAt(i)) | 0; return "h" + (h >>> 0).toString(16); }
+}
+function assinatura(p) { return { nome: S.perfil.nome, papel: S.perfil.papel, em: new Date().toISOString(), hash: "" }; }
+const pendAbertas = p => p.status !== "Fechada";
+const statusPill = st => {
+  const map = { "Rascunho": "info", "Em execução": "warn", "Executado": "warn", "Verificado": "warn", "Aprovado": "ok", "Reprovado": "nok", "Aberta": "nok", "Corrigida": "warn", "Fechada": "ok" };
+  return `<span class="pill ${map[st] || "info"}">${esc(st)}</span>`;
+};
+const custChip = c => `<span class="cust ${esc(c)}"><i></i>${esc((CUSTODIA[c] || c).split(" · ")[0])}</span>`;
+function vencida(p) { return pendAbertas(p) && p.prazo && p.prazo < hoje(); }
+
+/* ---------- Regras do procedimento ---------- */
+function bloqueiosAprovacao(pr) {   // R09: só aprova sem pendência aberta vinculada
+  return S.pendencias.filter(p => p.protocolo === pr.id && pendAbertas(p));
+}
+function liberacaoFaseC(tagId) {    // R10 + decisão D1 (sugestão: bloqueia por A, avisa B)
+  const protB = S.protocolos.filter(p => p.tag === tagId && p.fase === "B");
+  const naoAprov = protB.filter(p => p.status !== "Aprovado");
+  const pendA = S.pendencias.filter(p => p.tag === tagId && p.categoria === "A" && pendAbertas(p));
+  const pendB = S.pendencias.filter(p => p.tag === tagId && p.categoria === "B" && pendAbertas(p));
+  const motivos = [];
+  if (!protB.length) motivos.push("nenhum protocolo da fase B registrado");
+  if (naoAprov.length) motivos.push(`${naoAprov.length} protocolo(s) da fase B sem aprovação`);
+  if (pendA.length) motivos.push(`${pendA.length} pendência(s) A aberta(s)`);
+  return { ok: motivos.length === 0, motivos, avisoB: pendB.length };
+}
+function respondidos(pr) {
+  const m = modelo(pr.modelo); if (!m) return { feitos: 0, total: 0 };
+  const it = itensDe(m); const feitos = it.filter(i => pr.respostas[i.id] && pr.respostas[i.id].res).length;
+  return { feitos, total: it.length };
+}
+function avaliarMedicao(item, valor) {
+  const v = parseFloat(String(valor).replace(",", ".")); if (isNaN(v)) return "";
+  if (item.min != null && v < item.min) return "NOK"; if (item.max != null && v > item.max) return "NOK";
+  if (item.min == null && item.max == null) return ""; return "OK";
+}
+
+/* ---------- Modelos: validação do formato padrão ---------- */
+function validarModelo(m) {
+  const erros = [];
+  if (!m || typeof m !== "object") return ["O arquivo não contém um objeto JSON."];
+  ["codigo", "titulo", "versao", "disciplina", "fase", "tipoEquipamento"].forEach(k => { if (!m[k]) erros.push(`Campo obrigatório ausente: "${k}".`); });
+  if (m.fase && !FASES[m.fase]) erros.push(`Fase "${m.fase}" inválida. Use A, B, C, D, E ou F.`);
+  if (!Array.isArray(m.secoes) || !m.secoes.length) erros.push(`"secoes" deve ser uma lista com pelo menos uma seção.`);
+  else m.secoes.forEach((s, i) => {
+    if (!Array.isArray(s.itens) || !s.itens.length) erros.push(`Seção ${i + 1} sem itens.`);
+    else s.itens.forEach(it => {
+      if (!it.id || !it.descricao) erros.push(`Item sem "id" ou "descricao" na seção ${i + 1}.`);
+      if (it.tipo && !["check", "medicao", "texto"].includes(it.tipo)) erros.push(`Item ${it.id}: tipo "${it.tipo}" inválido.`);
+    });
+  });
+  return erros;
+}
+function importarModelos(json) {
+  let data; try { data = JSON.parse(json); } catch (e) { return { ok: 0, erros: ["JSON inválido: " + e.message] }; }
+  const lista = Array.isArray(data) ? data : [data]; const erros = []; let ok = 0;
+  lista.forEach(m => {
+    const e = validarModelo(m); if (e.length) { erros.push(`${m && m.codigo || "Modelo sem código"}: ${e.join(" ")}`); return; }
+    m.secoes.forEach(s => s.itens.forEach(it => { if (!it.tipo) it.tipo = "check"; }));
+    const i = S.modelos.findIndex(x => x.codigo === m.codigo);
+    if (i >= 0) S.modelos[i] = m; else S.modelos.push(m);
+    enfileirar("modelo", m.codigo); ok++;
+  });
+  salvar(); return { ok, erros };
+}
+
+/* ---------- Navegação ---------- */
+let nav = { r: "inicio", id: null };
+const ROTAS = ["inicio", "tags", "protocolos", "pendencias", "ajustes"];
+function irPara(r, id) { nav = { r, id: id || null }; if (location.hash !== "#" + r) { try { history.replaceState(null, "", "#" + r); } catch (e) { } } render(); window.scrollTo(0, 0); }
+window.addEventListener("hashchange", () => { const r = location.hash.slice(1); if (ROTAS.includes(r)) { nav = { r, id: null }; render(); } });
+
+function render() {
+  document.querySelectorAll("#tabs a").forEach(a => { if (a.dataset.r === nav.r) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  $("#who").innerHTML = `<b>${esc(S.perfil.nome)}</b>${esc(PAPEIS[S.perfil.papel].split(" (")[0])}<br><span class="syncdot"></span>${S.fila.length} na fila`;
+  const v = $("#view");
+  const views = { inicio: vInicio, tags: nav.id ? vTag : vTags, protocolos: nav.id ? vProtocolo : vProtocolos, pendencias: vPendencias, ajustes: nav.id === "modelos" ? vModelos : nav.id === "relatorio" ? vRelatorio : vAjustes };
+  v.innerHTML = (views[nav.r] || vInicio)();
+  if (afterRender) { const f = afterRender; afterRender = null; f(); }
+}
+let afterRender = null;
+
+/* ---------- Telas ---------- */
+function bannerExemplo() {
+  return S.exemplo ? `<div class="banner">Dados de exemplo para demonstração. Os modelos reais de protocolo serão importados em <button class="link" data-act="ir-modelos">Modelos de protocolo</button>, e os dados reais irão para o SharePoint da empresa quando a conexão for liberada.</div>` : "";
+}
+
+function vInicio() {
+  const pr = S.protocolos, pe = S.pendencias.filter(pendAbertas);
+  const aprov = pr.filter(p => p.status === "Aprovado").length;
+  const aguard = pr.filter(p => p.status === "Executado" || p.status === "Verificado").length;
+  const cnt = c => pe.filter(p => p.categoria === c).length;
+  const venc = pe.filter(vencida);
+  const cust = { azul: 0, amarela: 0, verde: 0 }; S.tags.forEach(t => cust[t.custodia] = (cust[t.custodia] || 0) + 1);
+  const tot = S.tags.length || 1;
+  const atencao = pe.filter(p => p.categoria === "A" || vencida(p)).sort((a, b) => (a.prazo || "").localeCompare(b.prazo || ""));
+  return `
+  ${bannerExemplo()}
+  <div class="spread"><h1>Painel do comissionamento</h1><span class="muted small">${fmtData(hoje())}</span></div>
+  <div class="kpis">
+    <div class="kpi"><b>${aprov}<span style="font-size:15px;color:var(--ink-2)"> / ${pr.length}</span></b><span>Protocolos aprovados</span></div>
+    <div class="kpi"><b>${aguard}</b><span>Aguardando verificação ou aprovação</span></div>
+    <div class="kpi"><b style="color:var(--catA)">${cnt("A")}</b><span>Pendências A abertas (impeditivas)</span></div>
+    <div class="kpi"><b>${cnt("B")} · ${cnt("M")}</b><span>Pendências B · M abertas</span></div>
+  </div>
+  <div class="card stack">
+    <div class="spread"><h2>Custódia dos equipamentos</h2><span class="muted small">${S.tags.length} TAGs</span></div>
+    <div class="bar" role="img" aria-label="Custódia: ${cust.azul} azul, ${cust.amarela} amarela, ${cust.verde} verde">
+      <i style="width:${cust.azul / tot * 100}%;background:var(--cust-azul)"></i><i style="width:${cust.amarela / tot * 100}%;background:var(--cust-amarela)"></i><i style="width:${cust.verde / tot * 100}%;background:var(--cust-verde)"></i>
+    </div>
+    <div class="legend"><span>${custChip("azul")} ${cust.azul} montadora</span><span>${custChip("amarela")} ${cust.amarela} comissionamento</span><span>${custChip("verde")} ${cust.verde} operação</span></div>
+  </div>
+  <div class="stack">
+    <div class="spread"><h2>Precisa de atenção</h2><button class="btn sm" data-act="nova-pend">Nova pendência</button></div>
+    ${atencao.length ? `<div class="list">${atencao.map(liPend).join("")}</div>` : `<div class="card empty">Nenhuma pendência impeditiva ou vencida.</div>`}
+  </div>
+  <div class="stack">
+    <h2>Protocolos recentes</h2>
+    <div class="list">${pr.slice().reverse().slice(0, 5).map(liProt).join("") || `<div class="empty">Nenhum protocolo ainda.</div>`}</div>
+  </div>`;
+}
+
+function liPend(p) {
+  const t = tagObj(p.tag);
+  return `<button class="li" data-act="abrir-pend" data-id="${esc(p.id)}">
+    <span class="cat ${esc(p.categoria)}" title="${esc(CATEGORIAS[p.categoria])}">${esc(p.categoria)}</span>
+    <span class="main"><span class="t">${esc(p.descricao)}</span>
+      <span class="s"><span class="mono">${esc(p.id)}</span> · <span class="mono">${esc(p.tag)}</span>${t ? " · " + esc(t.subsistema) : ""} · ${esc(p.empresa || "sem empresa")}${p.seguranca ? " · Segurança" : ""}</span></span>
+    <span class="stack" style="gap:4px;align-items:flex-end">${statusPill(p.status)}<span class="small ${vencida(p) ? "" : "muted"}" style="${vencida(p) ? "color:var(--nok);font-weight:600" : ""}">${p.prazo ? (vencida(p) ? "Venceu " : "Prazo ") + fmtData(p.prazo) : ""}</span></span>
+  </button>`;
+}
+function liProt(p) {
+  const m = modelo(p.modelo); const r = respondidos(p);
+  const cor = p.status === "Aprovado" ? "var(--ok)" : p.status === "Reprovado" ? "var(--nok)" : "var(--accent)";
+  return `<button class="li" data-act="abrir-prot" data-id="${esc(p.id)}">
+    <span class="stripe" style="background:${cor}"></span>
+    <span class="main"><span class="t">${esc(m ? m.titulo : p.modelo)}</span>
+      <span class="s"><span class="mono">${esc(p.id)}</span> · <span class="mono">${esc(p.tag)}</span> · Fase ${esc(p.fase)} · ${r.feitos}/${r.total} itens</span></span>
+    ${statusPill(p.status)}
+  </button>`;
+}
+
+function vTags() {
+  const f = vTags.f || (vTags.f = { q: "", sistema: "" });
+  const sistemas = [...new Set(S.tags.map(t => t.sistema))];
+  const lista = S.tags.filter(t => (!f.sistema || t.sistema === f.sistema) && (!f.q || (t.tag + " " + t.descricao).toLowerCase().includes(f.q.toLowerCase())));
+  const grupos = {}; lista.forEach(t => { const k = t.sistema + " › " + t.subsistema; (grupos[k] = grupos[k] || []).push(t); });
+  return `
+  <div class="spread"><h1>Equipamentos (TAGs)</h1><button class="btn sm" data-act="ler-qr" title="Na versão instalada, abre a câmera">Ler QR da placa</button></div>
+  <div class="fields">
+    <label class="f">Buscar<input type="text" id="fq" value="${esc(f.q)}" placeholder="TAG ou descrição"></label>
+    <label class="f">Sistema<select id="fs"><option value="">Todos</option>${sistemas.map(s => `<option ${s === f.sistema ? "selected" : ""}>${esc(s)}</option>`).join("")}</select></label>
+  </div>
+  ${Object.keys(grupos).map(g => `<div class="stack"><h3>${esc(g)}</h3><div class="list">${grupos[g].map(t => {
+    const np = S.pendencias.filter(p => p.tag === t.tag && pendAbertas(p)).length;
+    return `<button class="li" data-act="abrir-tag" data-id="${esc(t.tag)}"><span class="stripe" style="background:var(--cust-${esc(t.custodia)})"></span>
+      <span class="main"><span class="t mono">${esc(t.tag)}</span><span class="s">${esc(t.descricao)} · ${esc(t.tipo)}</span></span>
+      <span class="stack" style="gap:4px;align-items:flex-end"><span class="pill info">Fase ${esc(t.fase)}</span><span class="small muted">${np} pend.</span></span></button>`;
+  }).join("")}</div></div>`).join("") || `<div class="card empty">Nenhum TAG encontrado.</div>`}
+  <p class="muted small">Cadastro completo virá da planilha de TAGs do projeto (importação por Excel na próxima versão).</p>`;
+}
+
+function vTag() {
+  const t = tagObj(nav.id); if (!t) return `<div class="card empty">TAG não encontrado.</div>`;
+  const prot = S.protocolos.filter(p => p.tag === t.tag);
+  const pend = S.pendencias.filter(p => p.tag === t.tag);
+  const lib = liberacaoFaseC(t.tag);
+  const aplicaveis = S.modelos.filter(m => m.tipoEquipamento === t.tipo || m.tipoEquipamento === "Geral");
+  return `
+  <div><button class="link" data-act="voltar" data-r="tags">‹ Equipamentos</button></div>
+  <div class="card stack">
+    <div class="spread"><h1 class="mono">${esc(t.tag)}</h1>${custChip(t.custodia)}</div>
+    <p>${esc(t.descricao)}</p>
+    <div class="fields small">
+      <div><span class="muted">Tipo</span><br>${esc(t.tipo)}</div>
+      <div><span class="muted">Sistema › Subsistema</span><br>${esc(t.sistema)} › ${esc(t.subsistema)}</div>
+      <div><span class="muted">Área</span><br>${esc(t.area)}</div>
+      <div><span class="muted">Fase atual</span><br>${esc(FASES[t.fase])}</div>
+    </div>
+    <div class="row noprint">
+      <button class="btn sm" data-act="mudar-cust" data-id="${esc(t.tag)}" ${pode.custodia(S.perfil.papel) ? "" : "disabled"}>Trocar etiqueta de custódia</button>
+      <button class="btn sm" data-act="nova-pend" data-tag="${esc(t.tag)}" ${pode.abrirPendencia(S.perfil.papel) ? "" : "disabled"}>Nova pendência</button>
+    </div>
+  </div>
+  <div class="gate ${lib.ok ? "ok" : "no"}"><span class="dot"></span><div><b>${lib.ok ? "Liberado para a fase C (teste em vazio)" : "Ainda não liberado para a fase C"}</b>
+    <p class="small muted">${lib.ok ? "Protocolos da fase B aprovados e nenhuma pendência A aberta." : "Falta: " + esc(lib.motivos.join("; ")) + "."}${lib.avisoB ? ` Atenção: ${lib.avisoB} pendência(s) B aberta(s); devem ser sanadas antes do handover.` : ""}</p></div></div>
+  <div class="stack">
+    <div class="spread"><h2>Protocolos</h2></div>
+    ${prot.length ? `<div class="list">${prot.map(liProt).join("")}</div>` : `<div class="card empty">Nenhum protocolo para este TAG.</div>`}
+    <div class="card flat stack"><h3>Iniciar protocolo</h3>
+      ${aplicaveis.length ? `<div class="row">${aplicaveis.map(m => `<button class="btn sm" data-act="novo-prot" data-tag="${esc(t.tag)}" data-mod="${esc(m.codigo)}" ${pode.executar(S.perfil.papel) && !("CDEF".includes(m.fase) && !lib.ok) ? "" : "disabled"}>Fase ${esc(m.fase)} · ${esc(m.titulo)}</button>`).join("")}</div>${aplicaveis.some(m => "CDEF".includes(m.fase)) && !lib.ok ? `<p class="small muted">Protocolos das fases C em diante ficam bloqueados até o TAG ser liberado para a fase C.</p>` : ""}` :`<p class="muted small">Nenhum modelo cadastrado para o tipo "${esc(t.tipo)}". Importe em Mais › Modelos de protocolo.</p>`}
+    </div>
+  </div>
+  <div class="stack"><h2>Pendências</h2>${pend.length ? `<div class="list">${pend.map(liPend).join("")}</div>` : `<div class="card empty">Nenhuma pendência.</div>`}</div>
+  ${(() => { const h = S.custodiaHist.filter(x => x.tag === t.tag); return h.length ? `<div class="stack"><h2>Histórico de custódia</h2><div class="list">${h.slice().reverse().map(x => `<div class="li" style="cursor:default"><span class="main"><span class="t">${custChip(x.de)} → ${custChip(x.para)}</span><span class="s">${fmtDH(x.em)} · entregue por ${esc(x.entregue)} · recebido por ${esc(x.recebido)}</span></span></div>`).join("")}</div></div>` : ""; })()}`;
+}
+
+function vProtocolos() {
+  const f = vProtocolos.f || (vProtocolos.f = { status: "" });
+  const sts = ["Em execução", "Executado", "Verificado", "Aprovado", "Reprovado"];
+  const lista = S.protocolos.filter(p => !f.status || p.status === f.status).slice().reverse();
+  return `
+  <div class="spread"><h1>Protocolos</h1><span class="muted small">Para iniciar um protocolo, abra o TAG.</span></div>
+  <div class="row" role="group" aria-label="Filtrar por status">
+    <button class="btn sm ${!f.status ? "primary" : ""}" data-act="fprot" data-v="">Todos (${S.protocolos.length})</button>
+    ${sts.map(s => { const n = S.protocolos.filter(p => p.status === s).length; return `<button class="btn sm ${f.status === s ? "primary" : ""}" data-act="fprot" data-v="${s}">${s} (${n})</button>`; }).join("")}
+  </div>
+  ${lista.length ? `<div class="list">${lista.map(liProt).join("")}</div>` : `<div class="card empty">Nenhum protocolo com esse status.</div>`}`;
+}
+
+function vProtocolo() {
+  const p = S.protocolos.find(x => x.id === nav.id); if (!p) return `<div class="card empty">Protocolo não encontrado.</div>`;
+  const m = modelo(p.modelo); if (!m) return `<div class="card empty">Modelo ${esc(p.modelo)} não está mais cadastrado.</div>`;
+  const t = tagObj(p.tag); const r = respondidos(p);
+  const editavel = (p.status === "Em execução" || p.status === "Reprovado") && pode.executar(S.perfil.papel);
+  const vinc = S.pendencias.filter(x => x.protocolo === p.id);
+  const bloq = bloqueiosAprovacao(p);
+  const papel = S.perfil.papel;
+  const faseEF = "EF".includes(p.fase);
+  const podeAprovar = pode.aprovar(papel, p.fase) && (p.status === "Verificado" || (faseEF && p.status === "Aprovado" && p.aprovacoes.length < 2 && !p.aprovacoes.some(a => a.nome === S.perfil.nome)));
+  const itemHtml = it => {
+    const a = p.respostas[it.id] || {};
+    return `<div class="item">
+      <div class="stack" style="gap:4px"><span class="id">${esc(it.id)}</span><b>${esc(it.descricao)}</b>${it.criterio ? `<span class="crit">Critério: ${esc(it.criterio)}</span>` : ""}</div>
+      <div class="ctl">
+        ${it.tipo === "medicao" ? `<label class="meas small"><input type="text" inputmode="decimal" data-act="valor" data-item="${esc(it.id)}" value="${esc(a.valor || "")}" ${editavel ? "" : "disabled"} aria-label="Valor medido"><span class="muted">${esc(it.unidade || "")}</span></label>` : ""}
+        ${it.tipo === "texto" ? `<input type="text" data-act="valor" data-item="${esc(it.id)}" value="${esc(a.valor || "")}" ${editavel ? "" : "disabled"} placeholder="Registro" aria-label="Registro">` : ""}
+        <div class="seg" role="group" aria-label="Resultado do item ${esc(it.id)}">
+          ${["OK", "NOK", "N/A"].map(v => `<button class="${v === "OK" ? "ok" : v === "NOK" ? "nok" : "na"}" aria-pressed="${a.res === v}" data-act="res" data-item="${esc(it.id)}" data-v="${v}" ${editavel ? "" : "disabled"}>${v === "NOK" ? "Não OK" : v}</button>`).join("")}
+        </div>
+      </div>
+      <div class="extra">
+        <input type="text" data-act="obs" data-item="${esc(it.id)}" value="${esc(a.obs || "")}" placeholder="Observação" ${editavel ? "" : "disabled"} aria-label="Observação do item ${esc(it.id)}">
+        ${editavel ? `<button class="btn sm" data-act="foto-item" data-item="${esc(it.id)}">Foto</button>` : ""}
+        ${a.res === "NOK" && pode.abrirPendencia(papel) ? `<button class="btn sm danger" data-act="nova-pend" data-tag="${esc(p.tag)}" data-prot="${esc(p.id)}" data-item="${esc(it.id)}">Abrir pendência</button>` : ""}
+        <div class="thumbs" data-fotos="${esc((a.fotos || []).join(","))}"></div>
+      </div>
+    </div>`;
+  };
+  const passo = (h, s, extra) => `<div class="step ${s ? "done" : ""}"><span class="h">${h}</span>${s ? `<b>${esc(s.nome)}</b><span class="small muted">${esc(PAPEIS[s.papel] || s.papel)} · ${fmtDH(s.em)}</span><span class="hash">Código: ${esc((s.hash || "").slice(0, 16))}</span>` : `<span class="small muted">${extra || "Pendente"}</span>`}</div>`;
+  afterRender = () => carregarThumbs();
+  return `
+  <div><button class="link" data-act="voltar" data-r="protocolos">‹ Protocolos</button></div>
+  <div class="card stack">
+    <div class="spread"><div class="stack" style="gap:2px"><span class="mono small muted">${esc(p.id)} · ${esc(m.codigo)} v${esc(p.modeloVersao)}</span><h1>${esc(m.titulo)}</h1></div>${statusPill(p.status)}</div>
+    <div class="fields small">
+      <div><span class="muted">TAG</span><br><button class="link mono" data-act="abrir-tag" data-id="${esc(p.tag)}">${esc(p.tag)}</button></div>
+      <div><span class="muted">Subsistema</span><br>${esc(t ? t.subsistema : "—")}</div>
+      <div><span class="muted">Fase · Disciplina</span><br>${esc(FASES[p.fase])} · ${esc(m.disciplina)}</div>
+      <div><span class="muted">Itens respondidos</span><br>${r.feitos} de ${r.total}</div>
+    </div>
+    ${p.motivoReprovacao && p.status === "Reprovado" ? `<div class="gate no"><span class="dot"></span><div><b>Reprovado</b><p class="small">${esc(p.motivoReprovacao)}</p></div></div>` : ""}
+  </div>
+  <div class="list" style="display:block">
+    ${m.secoes.map(s => `<div class="section-h">${esc(s.titulo)}</div>${s.itens.map(itemHtml).join("")}`).join("")}
+  </div>
+  <div class="stack"><h2>Pendências deste protocolo</h2>${vinc.length ? `<div class="list">${vinc.map(liPend).join("")}</div>` : `<div class="card empty">Nenhuma pendência vinculada.</div>`}</div>
+  <div class="card stack">
+    <h2>Assinaturas</h2>
+    <div class="steps">
+      ${passo("1 · Execução", p.execucao)}
+      ${passo("2 · Verificação", p.verificacao, "Equipe de comissionamento")}
+      ${faseEF ? passo("3 · Aprovação 1", p.aprovacoes[0], "Supervisor de área") + passo("3 · Aprovação 2 (opcional)", p.aprovacoes[1], "Segundo supervisor, se houver") : passo("3 · Aprovação", p.aprovacoes[0], "Líder de comissionamento")}
+    </div>
+    <div class="row noprint">
+      ${editavel ? `<button class="btn primary" data-act="assinar-exec" ${r.feitos === r.total ? "" : "disabled"}>Assinar execução</button>` : ""}
+      ${p.status === "Executado" && pode.verificar(papel) ? `<button class="btn primary" data-act="assinar-verif">Assinar verificação</button><button class="btn danger" data-act="reprovar">Reprovar</button>` : ""}
+      ${podeAprovar ? `<button class="btn accent" data-act="assinar-aprov" ${bloq.length ? "disabled" : ""}>Aprovar protocolo</button>${p.status === "Verificado" ? `<button class="btn danger" data-act="reprovar">Reprovar</button>` : ""}` : ""}
+      <button class="btn" data-act="relatorio">Relatório do protocolo</button>
+    </div>
+    ${editavel && r.feitos < r.total ? `<p class="small muted">Responda os ${r.total - r.feitos} itens restantes para assinar a execução.</p>` : ""}
+    ${(p.status === "Verificado") && bloq.length ? `<p class="small" style="color:var(--nok)">Aprovação bloqueada: ${bloq.length} pendência(s) vinculada(s) ainda aberta(s). Pelo procedimento, o protocolo só é aprovado com todas as pendências sanadas.</p>` : ""}
+    ${!editavel && !["Aprovado"].includes(p.status) && !pode.verificar(papel) && !pode.aprovar(papel, p.fase) && !pode.executar(papel) ? `<p class="small muted">Seu papel (${esc(PAPEIS[papel])}) só consulta este protocolo.</p>` : ""}
+  </div>`;
+}
+
+function vPendencias() {
+  const f = vPendencias.f || (vPendencias.f = { cat: "", status: "abertas", q: "" });
+  const lista = S.pendencias.filter(p => (!f.cat || p.categoria === f.cat) && (f.status === "todas" || (f.status === "abertas" ? pendAbertas(p) : p.status === "Fechada")) && (!f.q || (p.id + " " + p.descricao + " " + p.tag + " " + (p.empresa || "")).toLowerCase().includes(f.q.toLowerCase())))
+    .sort((a, b) => a.categoria.localeCompare(b.categoria) || (a.prazo || "").localeCompare(b.prazo || ""));
+  return `
+  <div class="spread"><h1>Pendências</h1><button class="btn primary sm" data-act="nova-pend" ${pode.abrirPendencia(S.perfil.papel) ? "" : "disabled"}>Nova pendência</button></div>
+  <div class="row" role="group" aria-label="Categoria">
+    ${["", "A", "B", "M"].map(c => `<button class="btn sm ${f.cat === c ? "primary" : ""}" data-act="fpend-cat" data-v="${c}">${c ? c + " · " + CATEGORIAS[c].split(":")[0] : "Todas"}</button>`).join("")}
+  </div>
+  <div class="fields">
+    <label class="f">Situação<select id="fps"><option value="abertas" ${f.status === "abertas" ? "selected" : ""}>Abertas e corrigidas</option><option value="fechadas" ${f.status === "fechadas" ? "selected" : ""}>Fechadas</option><option value="todas" ${f.status === "todas" ? "selected" : ""}>Todas</option></select></label>
+    <label class="f">Buscar<input type="text" id="fpq" value="${esc(f.q)}" placeholder="Número, TAG, empresa…"></label>
+  </div>
+  ${lista.length ? `<div class="list">${lista.map(liPend).join("")}</div>` : `<div class="card empty">Nenhuma pendência com esses filtros.</div>`}
+  <p class="small muted">A: ${esc(CATEGORIAS.A)}. B: ${esc(CATEGORIAS.B)}. M: ${esc(CATEGORIAS.M)}.</p>`;
+}
+
+function vAjustes() {
+  return `
+  <h1>Mais</h1>
+  <div class="card stack">
+    <h2>Seu perfil neste aparelho</h2>
+    <p class="small muted">No protótipo, você escolhe o papel para testar o fluxo. Na versão ligada à empresa, nome e papel vêm do login corporativo.</p>
+    <div class="fields">
+      <label class="f">Nome<input type="text" id="pnome" value="${esc(S.perfil.nome)}"></label>
+      <label class="f">Papel<select id="ppapel">${Object.entries(PAPEIS).map(([k, v]) => `<option value="${k}" ${k === S.perfil.papel ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>
+      <label class="f">Empresa<input type="text" id="pemp" value="${esc(S.perfil.empresa || "")}"></label>
+    </div>
+    <div class="row"><button class="btn primary" data-act="salvar-perfil">Salvar perfil</button></div>
+  </div>
+  <div class="list">
+    <button class="li" data-act="ir-modelos"><span class="main"><span class="t">Modelos de protocolo</span><span class="s">${S.modelos.length} modelos · importar os modelos padronizados do terminal</span></span><span class="muted">›</span></button>
+  </div>
+  <div class="card stack">
+    <div class="spread"><h2>Sincronização com o SharePoint</h2><span class="pill warn">Não conectado</span></div>
+    <p class="small">Tudo está salvo neste aparelho${Store.persistente() ? "" : " apenas enquanto a página estiver aberta (o navegador não liberou o armazenamento)"}. <b>${S.fila.length}</b> alterações aguardam envio.</p>
+    <p class="small muted">Quando o TI registrar o app no Entra ID, preencha os campos abaixo. O app passará a gravar nas listas TAGs e Pendências e nas bibliotecas Protocolos e Relatórios Fotográficos do site.</p>
+    <div class="fields">
+      <label class="f">Endereço do site<input type="text" id="spsite" value="${esc(S.sharepoint.siteUrl)}" placeholder="https://empresa.sharepoint.com/sites/comissionamento"></label>
+      <label class="f">ID do locatário (tenant)<input type="text" id="sptenant" value="${esc(S.sharepoint.tenant)}" placeholder="fornecido pelo TI"></label>
+      <label class="f">ID do aplicativo (client ID)<input type="text" id="spclient" value="${esc(S.sharepoint.clientId)}" placeholder="fornecido pelo TI"></label>
+    </div>
+    <div class="row"><button class="btn" data-act="salvar-sp">Salvar configuração</button><button class="btn" disabled title="Disponível após o TI liberar o acesso">Sincronizar agora</button></div>
+  </div>
+  <div class="card stack">
+    <h2>Exportar dados</h2>
+    <p class="small muted">Pacote completo (TAGs, protocolos, pendências e fotos) em um arquivo JSON, para backup ou para subir no SharePoint manualmente.</p>
+    <div class="row"><button class="btn" data-act="exportar">Exportar pacote</button></div>
+    <div id="exportOut"></div>
+  </div>
+  <div class="card stack">
+    <h2>Dados de exemplo</h2>
+    <p class="small muted">Apaga tudo o que está neste aparelho e recarrega os exemplos.</p>
+    <div class="row"><button class="btn danger" data-act="reset">Recomeçar com dados de exemplo</button></div>
+    <div id="resetConfirm"></div>
+  </div>
+  <p class="small muted">Versão ${APP_VERSION} · regras do Plano de Comissionamento TEG-0000-COM-PG-PNT-0001 R04.</p>`;
+}
+
+const EXEMPLO_FORMATO = {
+  codigo: "PC-CFTV-TEL-B", titulo: "CFTV · Completação", versao: "1", tipoEquipamento: "CFTV", disciplina: "Telecom", fase: "B",
+  secoes: [{ titulo: "Instalação", itens: [
+    { id: "1.1", descricao: "Câmera fixada e orientada conforme projeto", criterio: "Campo de visão conforme layout", tipo: "check" },
+    { id: "1.2", descricao: "Tensão na alimentação PoE", criterio: "Entre 44 e 57 V", tipo: "medicao", unidade: "V", min: 44, max: 57 } ] }]
+};
+function vModelos() {
+  return `
+  <div><button class="link" data-act="voltar" data-r="ajustes">‹ Mais</button></div>
+  <div class="spread"><h1>Modelos de protocolo</h1>${pode.modelos(S.perfil.papel) ? `<button class="btn primary sm" data-act="importar">Importar modelos</button>` : ""}</div>
+  <div class="list">${S.modelos.map(m => `<button class="li" data-act="ver-modelo" data-id="${esc(m.codigo)}"><span class="stripe" style="background:var(--steel)"></span><span class="main"><span class="t">${esc(m.titulo)}</span><span class="s"><span class="mono">${esc(m.codigo)}</span> v${esc(m.versao)} · Fase ${esc(m.fase)} · ${esc(m.disciplina)} · ${esc(m.tipoEquipamento)} · ${itensDe(m).length} itens${m.exemplo ? " · exemplo" : ""}</span></span></button>`).join("")}</div>
+  <div class="card stack">
+    <h2>Formato padrão para importação</h2>
+    <p class="small muted">Cada modelo é um arquivo JSON com cabeçalho e seções de itens. Tipos de item: <span class="mono">check</span> (OK, Não OK, N/A), <span class="mono">medicao</span> (valor com unidade e limites <span class="mono">min</span>/<span class="mono">max</span>, que o app usa para sugerir o resultado) e <span class="mono">texto</span>. Um arquivo pode conter um modelo ou uma lista de modelos. Importar um código já existente substitui o modelo.</p>
+    <pre class="code">${esc(JSON.stringify(EXEMPLO_FORMATO, null, 2))}</pre>
+  </div>`;
+}
+
+function vRelatorio() {
+  const p = S.protocolos.find(x => x.id === vRelatorio.id); if (!p) return `<div class="card empty">Protocolo não encontrado.</div>`;
+  const m = modelo(p.modelo), t = tagObj(p.tag);
+  const sg = s => s ? `${esc(s.nome)}<br><span style="color:#555">${fmtDH(s.em)}<br>código ${esc((s.hash || "").slice(0, 16))}</span>` : "—";
+  const pend = S.pendencias.filter(x => x.protocolo === p.id);
+  afterRender = () => carregarThumbs();
+  return `
+  <div class="noprint"><button class="link" data-act="abrir-prot" data-id="${esc(p.id)}">‹ Voltar ao protocolo</button></div>
+  ${EMBEDDED ? `<div class="banner noprint">Nesta prévia o navegador não permite imprimir. Na versão instalada, o botão "Salvar PDF" gera o arquivo, que será enviado à biblioteca Protocolos do SharePoint.</div>` : `<div class="row noprint"><button class="btn primary" data-act="imprimir">Imprimir ou salvar PDF</button></div>`}
+  <div class="report tablewrap">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><b style="font-size:15px">PROTOCOLO DE COMISSIONAMENTO</b><br>${esc(m.titulo)}</div><div style="text-align:right">TERMINAL EXPORTADOR DO GUARUJÁ<br>Projeto Netuno</div></div>
+    <div class="rh">
+      <div><b>Nº</b> ${esc(p.id)}</div><div><b>Modelo</b> ${esc(m.codigo)} v${esc(p.modeloVersao)}</div><div><b>TAG</b> ${esc(p.tag)}</div>
+      <div><b>Sistema</b> ${esc(t ? t.sistema : "")}</div><div><b>Subsistema</b> ${esc(t ? t.subsistema : "")}</div><div><b>Fase</b> ${esc(FASES[p.fase])}</div>
+      <div><b>Disciplina</b> ${esc(m.disciplina)}</div><div><b>Status</b> ${esc(p.status)}</div>
+    </div>
+    <table><thead><tr><th>Item</th><th>Descrição</th><th>Critério</th><th>Valor</th><th>Resultado</th><th>Observação</th></tr></thead><tbody>
+      ${m.secoes.map(s => `<tr><th colspan="6">${esc(s.titulo)}</th></tr>` + s.itens.map(it => { const a = p.respostas[it.id] || {}; return `<tr><td>${esc(it.id)}</td><td>${esc(it.descricao)}</td><td>${esc(it.criterio || "")}</td><td>${esc(a.valor || "")} ${a.valor ? esc(it.unidade || "") : ""}</td><td><b>${esc(a.res === "NOK" ? "Não OK" : a.res || "")}</b></td><td>${esc(a.obs || "")}</td></tr>`; }).join("")).join("")}
+    </tbody></table>
+    <p style="margin:12px 0 4px"><b>Pendências vinculadas</b></p>
+    ${pend.length ? `<table><thead><tr><th>Nº</th><th>Cat.</th><th>Descrição</th><th>Responsável</th><th>Prazo</th><th>Status</th></tr></thead><tbody>${pend.map(x => `<tr><td>${esc(x.id)}</td><td>${esc(x.categoria)}</td><td>${esc(x.descricao)}</td><td>${esc(x.responsavel)} (${esc(x.empresa)})</td><td>${fmtData(x.prazo)}</td><td>${esc(x.status)}</td></tr>`).join("")}</tbody></table>` : `<p>Nenhuma.</p>`}
+    <p style="margin:12px 0 4px"><b>Registro fotográfico</b></p>
+    <div class="thumbs" data-fotos="${esc(Object.values(p.respostas).flatMap(a => a.fotos || []).join(","))}"></div>
+    <table style="margin-top:12px"><thead><tr><th>Execução</th><th>Verificação</th><th>Aprovação</th></tr></thead><tbody><tr><td>${sg(p.execucao)}</td><td>${sg(p.verificacao)}</td><td>${sg(p.aprovacoes[0])}${p.aprovacoes[1] ? "<br><br>" + sg(p.aprovacoes[1]) : ""}</td></tr></tbody></table>
+  </div>`;
+}
+
+async function carregarThumbs() {
+  for (const box of document.querySelectorAll("[data-fotos]")) {
+    const ids = box.dataset.fotos ? box.dataset.fotos.split(",").filter(Boolean) : [];
+    box.innerHTML = "";
+    for (const id of ids) { const src = await fotoGet(id); if (src) { const im = new Image(); im.src = src; im.alt = "Foto " + id; im.dataset.act = "ver-foto"; im.dataset.id = id; box.appendChild(im); } }
+  }
+}
+
+/* ---------- Folhas (formulários) ---------- */
+function abrirFolha(html, onMount) { const s = $("#sheet"); s.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">${html}</div>`; s.hidden = false; if (onMount) onMount(s); const f = s.querySelector("input,select,textarea,button"); if (f) f.focus(); }
+function fecharFolha() { const s = $("#sheet"); s.hidden = true; s.innerHTML = ""; }
+$("#sheet").addEventListener("click", e => { if (e.target.id === "sheet") fecharFolha(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#sheet").hidden) fecharFolha(); });
+
+let fotosRascunho = [];
+function folhaPendencia(pre) {
+  const p = pre.id ? S.pendencias.find(x => x.id === pre.id) : null;
+  const papel = S.perfil.papel;
+  if (p) {
+    fotosRascunho = [];
+    abrirFolha(`
+      <div class="spread"><div class="row"><span class="cat ${esc(p.categoria)}">${esc(p.categoria)}</span><h2 class="mono">${esc(p.id)}</h2></div>${statusPill(p.status)}</div>
+      <p><b>${esc(p.descricao)}</b></p>
+      <div class="fields small">
+        <div><span class="muted">TAG</span><br><span class="mono">${esc(p.tag)}</span></div>
+        <div><span class="muted">Categoria</span><br>${esc(CATEGORIAS[p.categoria])}</div>
+        <div><span class="muted">Responsável</span><br>${esc(p.responsavel)} · ${esc(p.empresa)}</div>
+        <div><span class="muted">Prazo</span><br>${fmtData(p.prazo)}${vencida(p) ? " (vencida)" : ""}</div>
+        <div><span class="muted">Origem</span><br>${p.protocolo ? `${esc(p.protocolo)} item ${esc(p.item)}` : "Inspeção de campo"}</div>
+        ${p.refEscopo ? `<div><span class="muted">Alteração de escopo</span><br>${esc(p.refEscopo)}</div>` : ""}
+        <div><span class="muted">Aberta por</span><br>${esc(p.criadaPor)} em ${fmtData(p.criadaEm)}</div>
+        ${p.seguranca ? `<div><span class="muted">Segurança</span><br>Sim</div>` : ""}
+      </div>
+      <div class="stack"><h3>Fotos</h3><div class="thumbs" data-fotos="${esc(p.fotos.join(","))}"></div></div>
+      ${p.historico.length ? `<div class="stack"><h3>Histórico</h3>${p.historico.map(h => `<p class="small">${fmtDH(h.em)} · ${esc(h.por)}: ${esc(h.acao)}${h.obs ? " · " + esc(h.obs) : ""}</p>`).join("")}</div>` : ""}
+      ${p.status !== "Fechada" ? `<label class="f">Comentário da tratativa<textarea id="ptrat" placeholder="O que foi feito"></textarea></label>
+      <div class="row"><button class="btn sm" data-act="foto-rasc">Anexar foto da correção</button><div class="thumbs" id="rascThumbs"></div></div>` : ""}
+      <div class="row">
+        ${p.status === "Aberta" && pode.marcarCorrigida(papel) ? `<button class="btn primary" data-act="pend-corrigida" data-id="${esc(p.id)}">Marcar como corrigida</button>` : ""}
+        ${p.status !== "Fechada" && pode.fecharPendencia(papel) ? `<button class="btn accent" data-act="pend-fechar" data-id="${esc(p.id)}">Verificar e fechar</button>` : ""}
+        ${p.status === "Corrigida" && pode.fecharPendencia(papel) ? `<button class="btn danger" data-act="pend-reabrir" data-id="${esc(p.id)}">Reabrir</button>` : ""}
+        <button class="btn" data-act="fechar-folha">Fechar</button>
+      </div>`, () => carregarThumbs());
+    return;
+  }
+  fotosRascunho = [];
+  const tagSel = pre.tag || "";
+  abrirFolha(`
+    <h2>Nova pendência</h2>
+    ${pre.prot ? `<p class="small muted">Origem: protocolo ${esc(pre.prot)}, item ${esc(pre.item)}</p>` : ""}
+    <div class="stack">
+      <div class="f" style="font-size:13px;font-weight:600;color:var(--ink-2)">Categoria</div>
+      <div class="row" role="radiogroup" aria-label="Categoria">
+        ${["A", "B", "M"].map(c => `<label class="btn sm" style="gap:8px"><input type="radio" name="ncat" value="${c}" ${c === "B" ? "checked" : ""}> <span class="cat ${c}">${c}</span> ${esc(CATEGORIAS[c].split(":")[0])}</label>`).join("")}
+      </div>
+      <p class="small muted" id="ncatdesc">${esc(CATEGORIAS.B)}</p>
+    </div>
+    <label class="f">Descrição<textarea id="ndesc" placeholder="O que está errado e onde">${pre.desc ? esc(pre.desc) : ""}</textarea></label>
+    <div class="fields">
+      <label class="f">TAG<select id="ntag">${S.tags.map(t => `<option ${t.tag === tagSel ? "selected" : ""}>${esc(t.tag)}</option>`).join("")}</select></label>
+      <label class="f">Disciplina<select id="ndisc">${["Civil", "Mecânica", "Elétrica", "Automação", "Telecom", "Segurança"].map(d => `<option>${d}</option>`).join("")}</select></label>
+      <label class="f">Responsável<input type="text" id="nresp" placeholder="Nome ou função"></label>
+      <label class="f">Empresa<input type="text" id="nemp" placeholder="Montadora, subcontratada…"></label>
+      <label class="f">Prazo<input type="date" id="nprazo"></label>
+      <label class="f" id="nescopoWrap" hidden>Nº do protocolo de alteração de escopo<input type="text" id="nescopo" placeholder="Obrigatório para melhorias (M)"></label>
+    </div>
+    <label class="row small" style="font-weight:600"><input type="checkbox" id="nseg"> Pendência de segurança</label>
+    <div class="row"><button class="btn sm" data-act="foto-rasc">Tirar ou anexar foto</button><div class="thumbs" id="rascThumbs"></div></div>
+    <p class="small" id="nerro" style="color:var(--nok)" hidden></p>
+    <div class="row"><button class="btn primary" data-act="salvar-pend" data-prot="${esc(pre.prot || "")}" data-item="${esc(pre.item || "")}">Registrar pendência</button><button class="btn" data-act="fechar-folha">Cancelar</button></div>`,
+    s => {
+      s.querySelectorAll('input[name="ncat"]').forEach(r => r.addEventListener("change", () => { const c = s.querySelector('input[name="ncat"]:checked').value; $("#ncatdesc").textContent = CATEGORIAS[c]; $("#nescopoWrap").hidden = c !== "M"; }));
+      const t = tagObj(tagSel); if (t) $("#ndisc").value = t.disciplina;
+    });
+}
+
+function renderRascThumbs() { const b = $("#rascThumbs"); if (!b) return; b.innerHTML = fotosRascunho.map(id => `<img src="${fotoCache[id]}" alt="Foto anexada">`).join(""); }
+
+/* ---------- Fotos: captura e compressão ---------- */
+let fotoDestino = null;
+function pedirFoto(destino) { fotoDestino = destino; const i = $("#photoInput"); i.value = ""; i.click(); }
+$("#photoInput").addEventListener("change", async e => {
+  const f = e.target.files && e.target.files[0]; if (!f || !fotoDestino) return;
+  try {
+    const url = await comprimir(f, 1280, 0.72); const id = await fotoPut(url);
+    if (fotoDestino.tipo === "item") { const p = S.protocolos.find(x => x.id === fotoDestino.prot); const a = p.respostas[fotoDestino.item] = p.respostas[fotoDestino.item] || {}; (a.fotos = a.fotos || []).push(id); enfileirar("foto", id); salvar(); render(); }
+    else { fotosRascunho.push(id); renderRascThumbs(); }
+    toast("Foto anexada");
+  } catch (err) { toast("Não foi possível ler a imagem"); }
+});
+function comprimir(file, max, q) {
+  return new Promise((res, rej) => {
+    const r = new FileReader(); r.onerror = rej;
+    r.onload = () => { const im = new Image(); im.onerror = rej; im.onload = () => {
+      const k = Math.min(1, max / Math.max(im.width, im.height)); const c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      const g = c.getContext("2d"); g.drawImage(im, 0, 0, c.width, c.height);
+      g.fillStyle = "rgba(0,0,0,.55)"; g.fillRect(0, c.height - 26, c.width, 26); g.fillStyle = "#fff"; g.font = "14px sans-serif";
+      g.fillText(`${fmtDH(new Date().toISOString())} · ${S.perfil.nome}`, 8, c.height - 9);
+      res(c.toDataURL("image/jpeg", q)); }; im.src = r.result; };
+    r.readAsDataURL(file);
+  });
+}
+
+/* ---------- Ações ---------- */
+document.addEventListener("click", async e => {
+  const el = e.target.closest("[data-act]"); if (!el) return;
+  const a = el.dataset.act, id = el.dataset.id;
+  const papel = S.perfil.papel;
+  switch (a) {
+    case "voltar": irPara(el.dataset.r); break;
+    case "abrir-tag": irPara("tags", id); break;
+    case "abrir-prot": irPara("protocolos", id); break;
+    case "abrir-pend": folhaPendencia({ id }); break;
+    case "ir-modelos": irPara("ajustes", "modelos"); break;
+    case "fechar-folha": fecharFolha(); break;
+    case "ler-qr": toast("Na versão instalada, a câmera lê o QR da placa de custódia"); break;
+    case "fprot": vProtocolos.f.status = el.dataset.v; render(); break;
+    case "fpend-cat": vPendencias.f.cat = el.dataset.v; render(); break;
+    case "nova-pend": folhaPendencia({ tag: el.dataset.tag, prot: el.dataset.prot, item: el.dataset.item, desc: el.dataset.prot ? descNok(el.dataset.prot, el.dataset.item) : "" }); break;
+    case "foto-rasc": pedirFoto({ tipo: "rascunho" }); break;
+    case "foto-item": pedirFoto({ tipo: "item", prot: nav.id, item: el.dataset.item }); break;
+    case "ver-foto": { const src = await fotoGet(id); abrirFolha(`<img src="${src}" alt="Foto" style="width:100%;border-radius:8px"><div class="row"><button class="btn" data-act="fechar-folha">Fechar</button></div>`); break; }
+    case "salvar-pend": salvarPendencia(el); break;
+    case "pend-corrigida": tratarPend(id, "Corrigida", "marcou como corrigida"); break;
+    case "pend-fechar": tratarPend(id, "Fechada", "verificou e fechou"); break;
+    case "pend-reabrir": tratarPend(id, "Aberta", "reabriu"); break;
+    case "novo-prot": novoProtocolo(el.dataset.tag, el.dataset.mod); break;
+    case "res": { const p = S.protocolos.find(x => x.id === nav.id); const r = p.respostas[el.dataset.item] = p.respostas[el.dataset.item] || {}; r.res = r.res === el.dataset.v ? "" : el.dataset.v; salvar(); render(); break; }
+    case "assinar-exec": await assinar("execucao"); break;
+    case "assinar-verif": await assinar("verificacao"); break;
+    case "assinar-aprov": await assinar("aprovacao"); break;
+    case "reprovar": folhaReprovar(); break;
+    case "confirmar-reprov": { const p = S.protocolos.find(x => x.id === nav.id); const mot = $("#rmot").value.trim(); if (!mot) { toast("Escreva o motivo"); return; } p.status = "Reprovado"; p.motivoReprovacao = mot + ` (${S.perfil.nome}, ${fmtDH(new Date().toISOString())})`; p.verificacao = null; p.aprovacoes = []; p.execucao = null; enfileirar("protocolo", p.id); salvar(); fecharFolha(); render(); toast("Protocolo devolvido para correção"); break; }
+    case "relatorio": vRelatorio.id = nav.id; irPara("ajustes", "relatorio"); break;
+    case "imprimir": window.print(); break;
+    case "mudar-cust": folhaCustodia(id); break;
+    case "confirmar-cust": confirmarCustodia(id); break;
+    case "salvar-perfil": S.perfil.nome = $("#pnome").value.trim() || "Visitante"; S.perfil.papel = $("#ppapel").value; S.perfil.empresa = $("#pemp").value.trim(); salvar(); render(); toast("Perfil salvo"); break;
+    case "salvar-sp": S.sharepoint = { siteUrl: $("#spsite").value.trim(), tenant: $("#sptenant").value.trim(), clientId: $("#spclient").value.trim() }; salvar(); toast("Configuração salva"); break;
+    case "exportar": exportar(); break;
+    case "copiar-export": { const ta = $("#exportTxt"); try { await navigator.clipboard.writeText(ta.value); toast("Copiado"); } catch (err) { ta.select(); toast("Selecionado: use Copiar do aparelho"); } break; }
+    case "reset": $("#resetConfirm").innerHTML = `<div class="row"><span class="small">Tem certeza? Isso apaga os dados deste aparelho.</span><button class="btn danger sm" data-act="reset-ok">Sim, apagar</button></div>`; break;
+    case "reset-ok": await Store.clear(); S = seed(); Object.keys(fotoCache).forEach(k => delete fotoCache[k]); salvar(); irPara("inicio"); toast("Dados de exemplo recarregados"); break;
+    case "importar": folhaImportar(); break;
+    case "importar-arquivo": $("#jsonInput").value = ""; $("#jsonInput").click(); break;
+    case "importar-texto": { const r = importarModelos($("#imptxt").value); mostrarImport(r); break; }
+    case "ver-modelo": folhaModelo(id); break;
+  }
+});
+document.addEventListener("input", e => {
+  const el = e.target;
+  if (el.id === "fq") { vTags.f.q = el.value; rerenderKeep(el); }
+  else if (el.id === "fpq") { vPendencias.f.q = el.value; rerenderKeep(el); }
+  else if (el.dataset && (el.dataset.act === "valor" || el.dataset.act === "obs")) {
+    const p = S.protocolos.find(x => x.id === nav.id); const r = p.respostas[el.dataset.item] = p.respostas[el.dataset.item] || {};
+    if (el.dataset.act === "obs") r.obs = el.value;
+    else { r.valor = el.value; const it = itensDe(modelo(p.modelo)).find(i => i.id === el.dataset.item); const sug = it.tipo === "medicao" ? avaliarMedicao(it, el.value) : ""; if (sug && r.res !== sug) { r.res = sug; salvar(); rerenderKeep(el); return; } }
+    salvar();
+  }
+});
+document.addEventListener("change", e => {
+  const el = e.target;
+  if (el.id === "fs") { vTags.f.sistema = el.value; render(); }
+  if (el.id === "fps") { vPendencias.f.status = el.value; render(); }
+});
+$("#jsonInput").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  const r = new FileReader(); r.onload = () => mostrarImport(importarModelos(r.result)); r.readAsText(f);
+});
+function rerenderKeep(el) {
+  const sel = el.id ? "#" + el.id : `[data-act="${el.dataset.act}"][data-item="${el.dataset.item}"]`; const pos = el.selectionStart;
+  render(); const n = document.querySelector(sel); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (err) { } }
+}
+function descNok(protId, itemId) { const p = S.protocolos.find(x => x.id === protId); const it = itensDe(modelo(p.modelo)).find(i => i.id === itemId); const a = p.respostas[itemId] || {}; return `${it.descricao}${a.obs ? ": " + a.obs : ""}${a.valor ? ` (medido ${a.valor} ${it.unidade || ""}, critério ${it.criterio})` : ""}`; }
+
+function salvarPendencia(el) {
+  const cat = document.querySelector('input[name="ncat"]:checked').value;
+  const desc = $("#ndesc").value.trim(), resp = $("#nresp").value.trim(), escopo = $("#nescopo").value.trim();
+  const erros = [];
+  if (!desc) erros.push("descreva a pendência");
+  if (!resp) erros.push("informe o responsável");          // R24 / R05
+  if (cat === "M" && !escopo) erros.push("melhorias (M) exigem o nº do protocolo de alteração de escopo"); // R04
+  if (erros.length) { const n = $("#nerro"); n.textContent = "Para registrar: " + erros.join("; ") + "."; n.hidden = false; return; }
+  S.seq.pendencia++; const id = "P-" + String(S.seq.pendencia).padStart(4, "0");
+  S.pendencias.push({ id, categoria: cat, descricao: desc, disciplina: $("#ndisc").value, tag: $("#ntag").value, protocolo: el.dataset.prot || "", item: el.dataset.item || "", responsavel: resp, empresa: $("#nemp").value.trim(), prazo: $("#nprazo").value, seguranca: $("#nseg").checked, refEscopo: escopo, status: "Aberta", fotos: fotosRascunho.slice(), criadaEm: hoje(), criadaPor: S.perfil.nome, historico: [] });
+  enfileirar("pendencia", id); salvar(); fecharFolha(); render(); toast(`Pendência ${id} registrada`);
+}
+function tratarPend(id, novo, acao) {
+  const p = S.pendencias.find(x => x.id === id); const obs = $("#ptrat") ? $("#ptrat").value.trim() : "";
+  if (novo === "Fechada" && !obs && !fotosRascunho.length && !p.historico.some(h => h.acao.includes("corrigida"))) { toast("Descreva a verificação ou anexe a foto da correção"); return; }
+  p.status = novo; p.fotos.push(...fotosRascunho); fotosRascunho = [];
+  p.historico.push({ em: new Date().toISOString(), por: S.perfil.nome, acao, obs });
+  enfileirar("pendencia", id); salvar(); fecharFolha(); render(); toast(`Pendência ${id}: ${novo.toLowerCase()}`);
+}
+function novoProtocolo(tag, cod) {
+  const m = modelo(cod); S.seq.protocolo++; const id = "PR-" + String(S.seq.protocolo).padStart(4, "0");
+  S.protocolos.push({ id, modelo: cod, modeloVersao: m.versao, tag, fase: m.fase, status: "Em execução", respostas: {}, execucao: null, verificacao: null, aprovacoes: [], criadoEm: hoje() });
+  enfileirar("protocolo", id); salvar(); irPara("protocolos", id); toast(`Protocolo ${id} iniciado`);
+}
+async function assinar(etapa) {
+  const p = S.protocolos.find(x => x.id === nav.id);
+  if (etapa === "aprovacao" && bloqueiosAprovacao(p).length) { toast("Há pendências abertas neste protocolo"); return; }
+  const s = assinatura(); s.hash = await sha256(JSON.stringify({ id: p.id, modelo: p.modelo, v: p.modeloVersao, tag: p.tag, respostas: p.respostas, etapa, por: s.nome, em: s.em }));
+  if (etapa === "execucao") { p.execucao = s; p.status = "Executado"; p.motivoReprovacao = ""; }
+  else if (etapa === "verificacao") { p.verificacao = s; p.status = "Verificado"; }
+  else { p.aprovacoes.push(s); p.status = "Aprovado"; }
+  enfileirar("protocolo", p.id); salvar(); render(); toast("Assinado");
+}
+function folhaReprovar() {
+  abrirFolha(`<h2>Reprovar protocolo</h2><p class="small muted">O protocolo volta para o executor corrigir. As assinaturas atuais são descartadas.</p>
+    <label class="f">Motivo<textarea id="rmot"></textarea></label>
+    <div class="row"><button class="btn danger" data-act="confirmar-reprov">Reprovar</button><button class="btn" data-act="fechar-folha">Cancelar</button></div>`);
+}
+function folhaCustodia(tagId) {
+  const t = tagObj(tagId); const prox = { azul: "amarela", amarela: "verde", verde: "verde" }[t.custodia];
+  const quem = { amarela: "Equipe de comissionamento (início do teste em vazio)", verde: "Equipe de Operação (início da operação assistida)" }[prox];
+  const lib = liberacaoFaseC(tagId);
+  abrirFolha(`<h2>Trocar etiqueta de <span class="mono">${esc(tagId)}</span></h2>
+    ${t.custodia === "verde" ? `<p>Este equipamento já está sob custódia da Operação.</p><div class="row"><button class="btn" data-act="fechar-folha">Fechar</button></div>` : `
+    <p>${custChip(t.custodia)} → ${custChip(prox)} · ${esc(quem)}</p>
+    ${prox === "amarela" && !lib.ok ? `<div class="gate no"><span class="dot"></span><p class="small">Atenção: o TAG ainda não está liberado para a fase C (${esc(lib.motivos.join("; "))}).</p></div>` : ""}
+    <p class="small muted">A troca é feita pelas duas equipes juntas. Etiquetas em gavetas de CCM devem ser acompanhadas por um membro do comissionamento.</p>
+    <div class="fields">
+      <label class="f">Entregue por<input type="text" id="cent" value="${t.custodia === "azul" ? "" : esc(S.perfil.nome)}" placeholder="Nome de quem entrega"></label>
+      <label class="f">Recebido por<input type="text" id="crec" value="${t.custodia === "azul" ? esc(S.perfil.nome) : ""}" placeholder="Nome de quem recebe"></label>
+    </div>
+    <div class="row"><button class="btn primary" data-act="confirmar-cust" data-id="${esc(tagId)}">Confirmar troca</button><button class="btn" data-act="fechar-folha">Cancelar</button></div>`}`);
+}
+function confirmarCustodia(tagId) {
+  const t = tagObj(tagId); const ent = $("#cent").value.trim(), rec = $("#crec").value.trim();
+  if (!ent || !rec) { toast("Informe quem entrega e quem recebe"); return; }
+  const prox = { azul: "amarela", amarela: "verde" }[t.custodia];
+  S.custodiaHist.push({ tag: tagId, de: t.custodia, para: prox, em: new Date().toISOString(), entregue: ent, recebido: rec });
+  t.custodia = prox; if (prox === "amarela" && t.fase < "C") t.fase = "C"; if (prox === "verde" && t.fase < "E") t.fase = "E";
+  enfileirar("custodia", tagId); salvar(); fecharFolha(); render(); toast("Custódia atualizada");
+}
+function folhaImportar() {
+  abrirFolha(`<h2>Importar modelos de protocolo</h2>
+    <p class="small muted">Escolha um arquivo .json no formato padrão ou cole o conteúdo abaixo.</p>
+    <div class="row"><button class="btn" data-act="importar-arquivo">Escolher arquivo</button></div>
+    <label class="f">Ou cole o JSON<textarea id="imptxt" style="min-height:160px;font-family:var(--f-mono);font-size:12px"></textarea></label>
+    <div id="impres"></div>
+    <div class="row"><button class="btn primary" data-act="importar-texto">Importar texto colado</button><button class="btn" data-act="fechar-folha">Fechar</button></div>`);
+}
+function mostrarImport(r) {
+  const box = $("#impres"); const html = `${r.ok ? `<p class="small" style="color:var(--ok)"><b>${r.ok} modelo(s) importado(s).</b></p>` : ""}${r.erros.map(x => `<p class="small" style="color:var(--nok)">${esc(x)}</p>`).join("")}`;
+  if (box) box.innerHTML = html; if (r.ok) { if (nav.id === "modelos") { const keep = $("#sheet").innerHTML; render(); $("#sheet").innerHTML = keep; $("#impres").innerHTML = html; } }
+}
+function folhaModelo(cod) {
+  const m = modelo(cod);
+  abrirFolha(`<span class="mono small muted">${esc(m.codigo)} v${esc(m.versao)}</span><h2>${esc(m.titulo)}</h2>
+    <p class="small muted">Fase ${esc(FASES[m.fase])} · ${esc(m.disciplina)} · aplica-se a: ${esc(m.tipoEquipamento)}</p>
+    ${m.secoes.map(s => `<div class="stack" style="gap:6px"><h3>${esc(s.titulo)}</h3>${s.itens.map(i => `<p class="small"><span class="mono">${esc(i.id)}</span> ${esc(i.descricao)}<br><span class="muted">${esc(i.tipo)}${i.unidade ? " · " + esc(i.unidade) : ""}${i.criterio ? " · " + esc(i.criterio) : ""}</span></p>`).join("")}</div>`).join("")}
+    <div class="row"><button class="btn" data-act="fechar-folha">Fechar</button></div>`);
+}
+async function exportar() {
+  const fotos = {}; const ids = new Set(); S.pendencias.forEach(p => p.fotos.forEach(f => ids.add(f))); S.protocolos.forEach(p => Object.values(p.respostas).forEach(a => (a.fotos || []).forEach(f => ids.add(f))));
+  for (const id of ids) fotos[id] = await fotoGet(id);
+  const pacote = { app: "comissionamento", versaoApp: APP_VERSION, exportadoEm: new Date().toISOString(), por: S.perfil, tags: S.tags, modelos: S.modelos, protocolos: S.protocolos, pendencias: S.pendencias, custodia: S.custodiaHist, fotos };
+  const txt = JSON.stringify(pacote, null, 1);
+  if (!EMBEDDED) {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: "application/json" })); a.download = `comissionamento-${hoje()}.json`; document.body.appendChild(a); a.click(); a.remove();
+    toast("Arquivo gerado");
+  } else {
+    $("#exportOut").innerHTML = `<p class="small muted">Nesta prévia o navegador não permite baixar arquivos. Copie o conteúdo (${Math.round(txt.length / 1024)} KB):</p><textarea id="exportTxt" readonly style="min-height:120px;font-family:var(--f-mono);font-size:11px">${esc(txt)}</textarea><div class="row"><button class="btn sm" data-act="copiar-export">Copiar</button></div>`;
+  }
+}
+
+/* ---------- Início ---------- */
+(async function iniciar() {
+  await Store.open();
+  let est = null; try { est = await Store.get("kv", "estado"); } catch (e) { }
+  S = est && est.versao === 1 ? est : seed();
+  if (!est) salvar();
+  const r = location.hash.slice(1); nav = { r: ROTAS.includes(r) ? r : "inicio", id: null };
+  render();
+  if (!EMBEDDED && "serviceWorker" in navigator) { try { navigator.serviceWorker.register("sw.js"); } catch (e) { } }
+})();
+</script>
